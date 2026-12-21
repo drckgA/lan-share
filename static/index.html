@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LanShare · 局域网文件互传</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">⇄</div>
+      <div>
+        <h1>LanShare</h1>
+        <p>局域网文件互传 · 不走公网 · 不上传第三方服务器</p>
+      </div>
+    </div>
+    <div class="pill pill-local">
+      <span class="dot"></span> 本地直连
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 连接信息 -->
+    <section class="card connect-card">
+      <div class="connect-left">
+        <div class="connect-label">同网段设备打开浏览器访问</div>
+        <div class="connect-addr" id="addrText">获取地址中…</div>
+        <div class="connect-actions">
+          <button class="btn btn-ghost" id="copyBtn">复制地址</button>
+          <button class="btn btn-primary" id="qrBtn">扫码连接</button>
+        </div>
+      </div>
+      <div class="connect-right" id="qrPreviewWrap">
+        <img id="qrPreview" alt="连接二维码" />
+      </div>
+    </section>
+
+    <!-- 上传 -->
+    <section class="card">
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" multiple class="hidden" />
+        <input type="file" id="dirInput" webkitdirectory directory multiple class="hidden" />
+        <div class="dz-icon">⬆</div>
+        <div class="dz-title">拖拽文件 / 文件夹到这里</div>
+        <div class="dz-sub">或 <button class="link" id="pickFiles">选择文件</button> · <button class="link" id="pickDir">选择文件夹</button></div>
+        <div class="dz-tip">支持大文件分片上传、中断后续传；文件夹保持目录结构，下载时自动打包 zip</div>
+      </div>
+
+      <div class="settings-row">
+        <label>分片大小
+          <select id="chunkSize">
+            <option value="256">256 KB</option>
+            <option value="512" selected>512 KB</option>
+            <option value="1024">1 MB</option>
+            <option value="2048">2 MB</option>
+          </select>
+        </label>
+        <label>上传限速
+          <input type="number" id="limitInput" min="0" step="64" placeholder="0 = 不限速" />
+        </label>
+        <span class="unit">KB/s</span>
+        <button class="btn btn-ghost" id="applyLimit">应用</button>
+      </div>
+    </section>
+
+    <!-- 已接收 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>已接收文件</h2>
+        <span class="count" id="fileCount">0</span>
+      </div>
+      <div id="uploadRows"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>名称</th><th class="col-size">大小</th><th class="col-time">时间</th><th class="col-act">操作</th></tr>
+          </thead>
+          <tbody id="fileRows">
+            <tr class="empty"><td colspan="4">还没有收到文件，从另一台设备上传吧</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 二维码弹窗 -->
+  <div class="modal-mask hidden" id="qrModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">×</button>
+      <h3>扫码连接 LanShare</h3>
+      <img id="qrImg" alt="二维码" class="qr-img" />
+      <div class="modal-addr" id="modalAddr"></div>
+      <button class="btn btn-primary" id="modalCopy">复制地址</button>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
