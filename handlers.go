@@ -12,11 +12,11 @@ import (
 )
 
 type Server struct {
-	store    *Store
-	limiter  *Limiter
-	host     string
-	port     string
-	limitKB  int64
+	store   *Store
+	limiter *Limiter
+	host    string
+	port    string
+	limitKB int64
 }
 
 func writeJSON(w http.ResponseWriter, code int, v any) {
@@ -121,7 +121,7 @@ func (s *Server) handleDownload(w http.ResponseWriter, r *http.Request) {
 	base := filepath.Join(s.store.dir, "received", e.ID)
 	disp := func(name string) string {
 		esc := url.PathEscape(name)
-		return "attachment; filename=\"" + esc + \"; filename*=UTF-8''" + esc
+		return `attachment; filename="` + esc + `"; filename*=UTF-8''` + esc
 	}
 
 	if e.IsFolder {
